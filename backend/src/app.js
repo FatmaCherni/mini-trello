@@ -1,6 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
+const authRoutes = require("./routes/auth.routes");
+const errorHandler = require("./middlewares/errorHandler");
 
 const app = express();
 
@@ -11,5 +13,9 @@ app.use(express.json());
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
+
+app.use("/auth", authRoutes);
+
+app.use(errorHandler);
 
 module.exports = app;
