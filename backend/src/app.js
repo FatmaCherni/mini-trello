@@ -1,3 +1,5 @@
+const listRoutes = require("./routes/list.routes");
+const taskRoutes = require("./routes/task.routes");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -17,6 +19,8 @@ app.get("/health", (req, res) => {
 
 app.use("/auth", authRoutes);
 app.use("/projects", projectRoutes);
+app.use("/lists", listRoutes);
+app.use("/tasks", taskRoutes);
 
 app.use(errorHandler);
 
