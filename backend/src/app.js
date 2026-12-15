@@ -1,3 +1,7 @@
+const fs = require("fs");
+const path = require("path");
+const YAML = require("yaml");
+const swaggerUi = require("swagger-ui-express");
 const listRoutes = require("./routes/list.routes");
 const taskRoutes = require("./routes/task.routes");
 const express = require("express");
@@ -16,6 +20,9 @@ app.use(express.json());
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
+
+const openapi = YAML.parse(fs.readFileSync(path.join(__dirname, "docs", "openapi.yaml"), "utf8"));
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openapi));
 
 app.use("/auth", authRoutes);
 app.use("/projects", projectRoutes);
