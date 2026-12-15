@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import ProjectView from "./pages/ProjectView";
 import PrivateRoute from "./components/PrivateRoute";
 
 export default function App() {
@@ -14,6 +15,14 @@ export default function App() {
         element={
           <PrivateRoute>
             <Dashboard />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/projects/:id"
+        element={
+          <PrivateRoute>
+            <ProjectView />
           </PrivateRoute>
         }
       />

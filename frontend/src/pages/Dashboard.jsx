@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 import { logout } from "../store/authSlice";
 import { fetchProjects, createProject } from "../store/projectsSlice";
 
@@ -50,7 +51,9 @@ export default function Dashboard() {
       <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: 8 }}>
         {items.map((p) => (
           <li key={p.id} style={{ border: "1px solid #ccc", borderRadius: 8, padding: 12 }}>
-            <strong>{p.name}</strong>
+            <Link to={`/projects/${p.id}`}>
+              <strong>{p.name}</strong>
+            </Link>
             {p.description && <p style={{ margin: "4px 0 0" }}>{p.description}</p>}
           </li>
         ))}
