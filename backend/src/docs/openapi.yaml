@@ -4,7 +4,10 @@ info:
   version: 1.0.0
   description: API de gestion de projets, listes et tâches (JWT + rôles).
 servers:
+  - url: https://mini-trello-hnnt.onrender.com
+    description: Production (Render)
   - url: http://localhost:4000
+    description: Local
 components:
   securitySchemes:
     bearerAuth:
